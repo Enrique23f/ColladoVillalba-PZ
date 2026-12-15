@@ -5,6 +5,9 @@ root=Path(__file__).resolve().parents[1]
 k=Path(sys.executable).parents[2]
 g=root/'generated/ColladoVillalba'
 mod=Path(json.loads((root/'logs/install.json').read_text(encoding='utf8'))['modRoot'])
+if '--v02' in sys.argv:
+    g=root/'compiled/v02/ColladoVillalba'
+    mod=root/'releases/v02/ColladoVillalba'
 maps=mod/'common/media/maps/Collado Villalba'
 def require(ok, label):
     if not ok: raise RuntimeError(label)

@@ -1,5 +1,12 @@
 # Collado Villalba · Project Zomboid 42
 
+**0.2 · revisión arquitectónica local.** Atlas local en logs/v02/Atlas.html · [Auditoría](docs/AUDITORIA_02.md) · [Fuentes y fotos solicitadas](docs/FUENTES_02.md) · [Reproducción](docs/GEOENGINE.md).
+
+El candidato está en releases/v02/ColladoVillalba. El mod instalado sigue en 0.1. Para verificar la 0.2 usa scripts/v02.ps1 check. No se debe instalar encima de una partida existente.
+
+## Base técnica 0.1
+
+
 Prueba local 0.1 de VillalbaGamers. Estación, tramo de Calle Real y río Guadarrama en 600 × 600 tiles. Las fachadas, plantas e interiores son interpretaciones del generador. Consulta [estado y mediciones](PROJECT_STATUS.md), [pruebas](docs/PRUEBAS.md) y [ampliación](ROADMAP.md).
 
 ## Jugar

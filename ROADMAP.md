@@ -1,3 +1,7 @@
+# Revisión del 14/12/2026
+
+La prioridad vigente es validar el Canguro y la estación en la misma superficie. La ampliación del centro antes prevista como 0.2 se aplaza sin número de versión. Las estimaciones históricas que siguen no autorizan la ampliación.
+
 # Plan de ampliación
 
 ## 0.1

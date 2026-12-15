@@ -1,0 +1,61 @@
+{
+  "27810148": {
+    "template": "canguro",
+    "material": "panel mineral",
+    "colour": "arena",
+    "roof": "plana",
+    "refs": [
+      "LoopNet 34191480",
+      "Sabbut 2017"
+    ],
+    "origin": [
+      385,
+      41
+    ],
+    "label": "CANGURO",
+    "ref": "5084101VK1958S",
+    "size": [
+      63,
+      41
+    ],
+    "name": "Centro Comercial Canguro",
+    "parts": [
+      1,
+      2,
+      3
+    ],
+    "utm_nw": [
+      414890.0232,
+      4498276.1771
+    ]
+  },
+  "805811469": {
+    "template": "estacion",
+    "material": "revoco",
+    "colour": "crema y rojo",
+    "refs": [
+      "SoyDeMadrid 86444",
+      "Telemadrid 2024"
+    ],
+    "origin": [
+      210,
+      510
+    ],
+    "label": "VILLALBA | TREN",
+    "ref": "5080101VK1958S",
+    "size": [
+      48,
+      44
+    ],
+    "name": "Estación de Villalba",
+    "roof": "baja facetada",
+    "parts": [
+      3,
+      10
+    ],
+    "utm_nw": [
+      414715.0232,
+      4497807.1771
+    ]
+  }
+}

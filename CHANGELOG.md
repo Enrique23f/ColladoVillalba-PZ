@@ -1,3 +1,8 @@
+# 0.2 · 14/12/2026
+
+- Catastro INSPIRE y contraste de alturas LiDAR. Perfil local inicial y dos plantillas persistentes por entidad.
+- 0.2 preparada separadamente, sin modificar la instalación de la 0.1. Atlas local, lectura de lotes y pruebas de regresión.
+
 # Cambios
 
 ## 0.1 técnica · 2026-12-14

@@ -1,0 +1,103 @@
+{
+  "policy": "Candidatos de revisión. No aplicar materiales sin evidencia visual. Overrides por ID antes de tipología. Las alturas procedurales nunca sustituyen valores documentados.",
+  "templates": {
+    "bloque": {
+      "building": [
+        "apartments",
+        "residential"
+      ],
+      "elements": [
+        "ladrillo visto",
+        "balcones",
+        "persianas",
+        "bajo comercial solo si hay POI"
+      ],
+      "style": "brick"
+    },
+    "chale": {
+      "building": [
+        "detached",
+        "villa"
+      ],
+      "elements": [
+        "teja",
+        "terraza",
+        "porche"
+      ],
+      "style": "stucco"
+    },
+    "unifamiliar": {
+      "building": [
+        "house",
+        "semidetached_house",
+        "terrace"
+      ],
+      "elements": [
+        "revoco",
+        "cubierta de teja",
+        "persianas"
+      ],
+      "style": "stucco"
+    },
+    "sierra": {
+      "building": [
+        "traditional"
+      ],
+      "elements": [
+        "granito",
+        "teja",
+        "dintel pétreo"
+      ],
+      "style": null
+    },
+    "local": {
+      "building": [
+        "commercial",
+        "retail",
+        "shop"
+      ],
+      "elements": [
+        "escaparate",
+        "toldo",
+        "rótulo"
+      ],
+      "style": "shop"
+    },
+    "centro": {
+      "building": [
+        "mall"
+      ],
+      "elements": [
+        "galería",
+        "comercio especializado",
+        "locales a calle"
+      ],
+      "style": "civic"
+    },
+    "nave": {
+      "building": [
+        "industrial",
+        "warehouse"
+      ],
+      "elements": [
+        "portón",
+        "chapa",
+        "cubierta baja"
+      ],
+      "style": "industrial"
+    },
+    "estacion": {
+      "building": [
+        "train_station"
+      ],
+      "elements": [
+        "vestíbulo",
+        "taquilla",
+        "reloj",
+        "asientos",
+        "andenes"
+      ],
+      "style": "civic"
+    }
+  }
+}
