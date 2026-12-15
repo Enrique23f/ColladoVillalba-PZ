@@ -1,6 +1,10 @@
 param([ValidateSet("check","generate","buildings","compile","install","survey","validate","open")][string]$Phase="check",
 [string]$Knox=$env:KNOXMAP_HOME)
 $ErrorActionPreference="Stop"
+if (!$Knox -or !(Test-Path -LiteralPath (Join-Path $Knox '.venv\Scripts\python.exe'))) {
+    throw 'Configura KNOXMAP_HOME o pasa -Knox con la carpeta de KnoxMap 1.8.7.7'
+}
+$Knox = (Resolve-Path -LiteralPath $Knox).Path
 $root=Split-Path $PSScriptRoot
 foreach($dir in "logs","backups","data","generated","compiled","releases","tmp"){
     [void][IO.Directory]::CreateDirectory((Join-Path $root $dir))

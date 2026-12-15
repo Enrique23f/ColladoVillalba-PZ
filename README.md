@@ -1,37 +1,49 @@
-# Collado Villalba · Project Zomboid 42
+# Collado Villalba · Project Zomboid
 
-**0.2 · revisión arquitectónica local.** Atlas local en logs/v02/Atlas.html · [Auditoría](docs/AUDITORIA_02.md) · [Fuentes y fotos solicitadas](docs/FUENTES_02.md) · [Reproducción](docs/GEOENGINE.md).
+[English](README.en.md) · [Descargas](https://github.com/Enrique23f/ColladoVillalba-PZ/releases) · [Cómo contribuir](CONTRIBUTING.md) · [Informar de un problema](https://github.com/Enrique23f/ColladoVillalba-PZ/issues/new/choose)
 
-El candidato está en releases/v02/ColladoVillalba. El mod instalado sigue en 0.1. Para verificar la 0.2 usa scripts/v02.ps1 check. No se debe instalar encima de una partida existente.
+Un mapa independiente de **600 × 600 metros** en la sierra de Madrid. Desde la estación se puede seguir Calle Real, cruzar el Guadarrama y buscar el Centro Comercial Canguro. El objetivo es que los vecinos reconozcan las calles y que los jugadores puedan recorrerlas en un mundo nuevo.
 
-## Base técnica 0.1
+**0.2 experimental · objetivo Build 42.22.2**. Verificada en disco. Falta probar carga, navegación, botín, vehículos, guardado y multijugador. Ninguna versión se considera estable.
 
+![Plano generado del área de juego](assets/area.png)
 
-Prueba local 0.1 de VillalbaGamers. Estación, tramo de Calle Real y río Guadarrama en 600 × 600 tiles. Las fachadas, plantas e interiores son interpretaciones del generador. Consulta [estado y mediciones](PROJECT_STATUS.md), [pruebas](docs/PRUEBAS.md) y [ampliación](ROADMAP.md).
+*Vista del terreno generada con KnoxMap. Datos © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. La imagen representa la base geográfica. Las fachadas e interiores se revisan aparte.*
 
-## Jugar
+## Jugar en Windows
 
-Con el juego cerrado, el mod debe estar en `%USERPROFILE%\Zomboid\mods\ColladoVillalba`, con 42 y common directamente debajo. Al instalar en otro perfil, copia la carpeta completa desde una versión verificada. Activa Collado Villalba en Mods. Reinicia y crea un mundo nuevo. Nunca uses una partida anterior para probar una regeneración.
+1. En [Releases](https://github.com/Enrique23f/ColladoVillalba-PZ/releases) descarga **ColladoVillalba-PZ-v0.2.zip** y extrae todo con el juego cerrado. El archivo Source code solo contiene fuentes.
+2. Ejecuta **Instalar.bat** o copia la carpeta ColladoVillalba completa en `%USERPROFILE%\Zomboid\mods`. Guarda primero fuera de mods cualquier versión anterior. El BAT lo hace automáticamente.
+3. Activa Collado Villalba en Mods, reinicia y elige su región en una **partida nueva**. La 0.1 comparte identificador. No mezcles versiones en un mundo guardado.
 
-## Repetir la prueba en la torre
+[Instalación y restauración](INSTALL.md) · [Recorrido de prueba](docs/PRUEBAS.md). Solo necesitas el juego. El paquete incluye las funciones Lua de KnoxMap para reinicio de botín, cachés y compatibilidad opcional con Spawn Selector.
 
-Desde PowerShell 7 en la raíz del proyecto, con KnoxMap 1.8.7.7 configurado y el juego cerrado, ejecuta cada línea por separado. Generar incluye construcción, compilación e instalación y guarda una copia anterior. Comprueba el espacio de las copias antes de repetir.
+## Qué cambia en la 0.2
 
-```powershell
-./scripts/map.ps1 check
-./scripts/map.ps1 survey
-./scripts/map.ps1 generate
-./scripts/map.ps1 validate
-```
+La 0.1 estableció la red viaria, 458 edificios generados y ocho puntos de aparición. La 0.2 ajusta dos edificios sin ampliar el mapa. El porcentaje mide la intersección dividida por la unión de las huellas en planta baja con la referencia seleccionada.
 
-Para continuar, sustituye generate por buildings, compile o install según la primera fase pendiente. El compilador reutiliza su estado si las entradas siguen siendo válidas. Comprueba logs antes de reintentar. No ejecutes dos procesos sobre el mismo proyecto. Abre la interfaz con el acceso directo KnoxMap o con `./scripts/map.ps1 open`.
+| Edificio | 0.1 | 0.2 |
+|---|---:|---:|
+| Centro Comercial Canguro | 72,77 % | 96,50 % |
+| Estación de Villalba | 56,05 % | 95,49 % |
 
-La ruta de la aplicación se puede indicar con -Knox. El entorno .venv pertenece a la instalación. En esta torre output es una unión NTFS a generated en SSD. En otra máquina configura esa unión sobre una salida vacía o adapta la ruta de validación. El extracto fechado puede dejar de estar disponible, conserva data/madrid.osm.pbf. [Detalle técnico](docs/TECNICA.md).
+Los interiores son ficticios. Quedan pendientes los rótulos físicos, la cubierta de la estación y los escalones visuales de las vías diagonales. El terreno es plano. [Auditoría](docs/AUDITORIA_02.md) · [Estado](PROJECT_STATUS.md) · [Versiones](CHANGELOG.md) · [Hoja de ruta](ROADMAP.md).
 
-## Directorios
+## Colaborar
 
-- config y scripts contienen los parámetros y el código propio. La fuente original permanece con KnoxMap.
-- data conserva el PBF y los cálculos GIS. generated contiene el proyecto WorldEd y sus lotes en lots. compiled se reserva para instantáneas de compilación.
-- logs contiene respuestas JSON, tiempos, errores y muestreos. backups conserva versiones locales. tmp aloja la prueba aislada. releases queda reservado a candidatos revisados.
+¿Conoces el barrio? Abre una incidencia con el tramo de calle, un punto de referencia público y qué debería cambiar. Para edificios sirven fotos propias autorizadas sin personas identificables. Para código, trabaja en un fork y envía un PR a main. [Guía de contribución](CONTRIBUTING.md).
 
-[Licencias y atribución](LICENSES.md). Proyecto local, sin publicación.
+## Desarrollo
+
+Con Python 3.13 y PowerShell puedes ejecutar `python tests/validate.py` y `./tests/install.ps1` sin juego ni generador. Para generar, consulta primero [el entorno de desarrollo](docs/TECNICA.md). Requiere Windows, PowerShell 7, el juego, KnoxMap 1.8.7.7 configurado y las fuentes fechadas. Con la base 0.1 preparada, `./scripts/v02.ps1 all` construye la 0.2 y `./scripts/v02.ps1 check` la valida. Los servicios externos pueden haber cambiado.
+
+| Ruta | Contenido |
+|---|---|
+| config/ | Área, semillas, perfil villalba.json, pilotos y hashes publicados |
+| scripts/ | Generación, GeoEngine, compilación, revisión y empaquetado |
+| docs/ | [GeoEngine](docs/GEOENGINE.md), [fuentes](docs/FUENTES_02.md), pruebas y auditoría |
+| tests/ y .github/ | Validación independiente, plantillas y CI |
+| data/, generated/, compiled/, logs/, backups/ | Entradas y resultados locales excluidos de Git |
+| releases/v02/ y dist/ | Mod local y ZIP para GitHub Releases |
+
+Proyecto comunitario no oficial, gratuito y sin afiliación con The Indie Stone. Se combinan OSM, Catastro INSPIRE, PNOA y modelos derivados de LiDAR. [Créditos, condiciones y licencia propia pendiente](LICENSES.md).

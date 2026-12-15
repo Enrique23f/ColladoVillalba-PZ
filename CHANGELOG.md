@@ -1,3 +1,8 @@
+# Distribución comunitaria · 0.2 experimental
+
+- Instalación con verificación SHA-256, copias, validación continua y guía para forks. Las celdas permanecen intactas.
+- Historial público reconstruido por etapas para omitir rutas personales y metadatos privados. Los identificadores originales se conservan en el repositorio de desarrollo.
+
 # 0.2 · 14/12/2026
 
 - Catastro INSPIRE y contraste de alturas LiDAR. Perfil local inicial y dos plantillas persistentes por entidad.

@@ -1,10 +1,34 @@
-# Instalación y método
+# Entorno de desarrollo
 
-El 14 de diciembre de 2026 no quedaban procesos de KnoxMap ni Python. El asistente se había detenido antes de instalar los paquetes. logs/setup.log señalaba Visual C++ x64 14.44.35211 frente al mínimo 14.51.36247 de knoxruntime.py. No existía knoxmap.log. Se verificó la firma de Microsoft del redistribuible 14.52.37025 y se actualizó sin reinicio forzado. Setup.bat reutilizó .venv (Python 3.13.17 x64), instaló requirements.txt y configuró PZ Mapping Tools 43.00B261205, WorldEd, PZWorldEd_cli verificado, reglas y 530 de 543 hojas. Según Setup, las otras 13 ya no existen en B42. WebView2 158.0.4370.61. pip check y las nueve comprobaciones de setup-status pasaron.
+Para jugar basta con el [instalador de la release](../INSTALL.md). Para contribuir a la documentación o probar el instalador no hace falta generar un mapa.
 
-La carpeta output de KnoxMap contiene la salida de la base 0.1.
+## Base 0.1 en un entorno de prueba
 
-Build de referencia en Steam 42.22.2.
+1. Usa Windows, PowerShell 7, Steam con Build 42.22.2 y una instalación separada de [KnoxMap 1.8.7.7](https://github.com/spytheeuclidean-a11y/knoxmap/releases). Ejecuta Setup.bat desde su carpeta definitiva y configura el juego. La referencia usó Python 3.13 de .venv, VC++ x64 14.52, PZ Mapping Tools, WorldEd y backend Rust. Comprueba las dependencias con pip check.
+2. Cierra el juego y KnoxMap. Usa un perfil de Windows de pruebas. **generate instala la 0.1 en el perfil activo y puede reemplazar el mod del mismo ID**. No ejecutes estos pasos para revisar una 0.2 ya compilada. Conserva aparte los trabajos de edición.
+3. En una copia limpia del repositorio ejecuta cada orden por separado y detente ante cualquier error. El enlace se crea solo si generated no existe. No borres una carpeta existente. Alternativamente copia la salida output/ColladoVillalba a generated/ColladoVillalba tras generar y antes de validar.
+
+```powershell
+$env:KNOXMAP_HOME = Read-Host 'Carpeta que contiene KnoxMap.exe'
+& (Join-Path $env:KNOXMAP_HOME '.venv/Scripts/python.exe') -m pip check
+New-Item -ItemType Junction -Path ./generated -Target (Join-Path $env:KNOXMAP_HOME output)
+./scripts/map.ps1 check
+./scripts/map.ps1 survey
+./scripts/map.ps1 generate
+./scripts/map.ps1 validate
+```
+
+survey recupera el PBF fechado. Si desaparece, hace falta una copia con la misma suma. Para reanudar, map.ps1 admite buildings, compile o install como primera fase y continúa hasta instalar. La validación 0.1 usa logs/install.json.
+
+## Candidato 0.2
+
+Con la base anterior ejecuta ./scripts/v02.ps1 all y consulta [GeoEngine](GEOENGINE.md). Para comprobar sin compilar usa ./scripts/v02.ps1 check. Los hashes de config/snapshot02.json fijan la edición de los servicios. Si cambian, documenta las diferencias en otra rama. No omitas los controles. Un clon sin datos históricos no garantiza una reconstrucción idéntica.
+
+## Empaquetado y CI
+
+Con Python 3.13 ejecuta python scripts/package.py tras validar la salida en releases/v02/ColladoVillalba. Solo admite los 50 archivos de config/release02.json y el aviso MIT verificado de KnoxMap. Añade dos avisos legales y crea dist/ColladoVillalba-PZ-v0.2.zip y su SHA-256. Verifica con python tests/validate.py dist/ColladoVillalba-PZ-v0.2.zip. Para otra versión revisa primero los nuevos hashes, las licencias y las pruebas.
+
+La CI de PR comprueba el manifiesto, enlaces internos, sintaxis y una instalación simulada en Windows. El flujo de publicación verifica el ZIP real de la 0.2. Ninguno prueba jugabilidad. No hacen falta Git LFS ni datos originales en Git.
 
 ## Datos y geometría
 
@@ -20,4 +44,4 @@ KNOXMAP_PBF_FILE fija OSM local. KNOXMAP_NO_MOD_TILES evita que las señales y l
 
 City usa bloques de apartamentos y locales, sin perfil arquitectónico español específico en arch_style. ES fija la región y auto deja la elección al generador. El relieve es plano. Overture con DuckDB puede rellenar solares sin huella y ESA WorldCover aportar vegetación en zonas sin cobertura OSM. Se excluyeron ambos en el centro denso, junto con 3DEP, Natural Earth, HIFLD y clima. Las habitaciones y sus contenedores condicionan el loot que calcula el juego. Las zonas de vehículos y la densidad de zombis no garantizan apariciones concretas.
 
-El código consultado está en README.md, docs, web, generator, knoxbuild, tools y worlded de la distribución. [Repositorio](https://github.com/spytheeuclidean-a11y/knoxmap) y [versiones](https://github.com/spytheeuclidean-a11y/knoxmap/releases). Los scripts oficiales tools/compile_map.py, make_map_mod.py y make_map_workshop.py separan compilación, empaquetado y preparación de Workshop. No se publicó nada.
+El código consultado está en README.md, docs, web, generator, knoxbuild, tools y worlded de la distribución. [Repositorio](https://github.com/spytheeuclidean-a11y/knoxmap) y [versiones](https://github.com/spytheeuclidean-a11y/knoxmap/releases). Los scripts oficiales tools/compile_map.py, make_map_mod.py y make_map_workshop.py separan compilación, empaquetado y preparación de Workshop. La publicación del ZIP se realiza por separado.

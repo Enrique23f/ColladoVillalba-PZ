@@ -1,6 +1,6 @@
 # Estado · 0.2 arquitectónica
 
-Candidato local compilado y verificado en disco. Revisión visual y partida limpia pendientes. La 0.1 continúa instalada y respaldada. Sin ampliaciones ni publicaciones. Ver [informe 0.2](docs/AUDITORIA_02.md) y Atlas local en logs/v02/Atlas.html.
+Candidato experimental compilado y verificado en disco. Pendiente de partida limpia. Área sin ampliar. Ver [informe 0.2](docs/AUDITORIA_02.md) y Atlas local en logs/v02/Atlas.html.
 
 # Informe de la 0.1 · 14 de diciembre de 2026
 

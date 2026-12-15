@@ -4,6 +4,10 @@ param(
  [switch]$Fresh
 )
 $ErrorActionPreference='Stop'
+if (!$Knox -or !(Test-Path -LiteralPath (Join-Path $Knox '.venv\Scripts\python.exe'))) {
+    throw 'Configura KNOXMAP_HOME o pasa -Knox con la carpeta de KnoxMap 1.8.7.7'
+}
+$Knox = (Resolve-Path -LiteralPath $Knox).Path
 $root=Split-Path $PSScriptRoot
 $oldPath=$env:PYTHONPATH
 $oldUtf=$env:PYTHONUTF8

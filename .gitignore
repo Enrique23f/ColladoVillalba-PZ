@@ -16,3 +16,17 @@ __pycache__/
 *.tbx
 *.tmx
 *.png
+!assets/area.png
+dist/
+.env
+.env.*
+.venv/
+*.pyc
+*.tif
+*.geojson
+*.gml
+*.laz
+*.las
+*.log
+*.pem
+*.key

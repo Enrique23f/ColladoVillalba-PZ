@@ -1,0 +1,27 @@
+name: Check published ZIP
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify v0.2
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.2 -p 'ColladoVillalba-PZ-v0.2.zip*'
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          $zip = 'ColladoVillalba-PZ-v0.2.zip'
+          if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'SHA-256 mismatch' }
+          python tests/validate.py $zip
