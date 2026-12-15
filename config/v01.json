@@ -1,0 +1,14 @@
+{
+  "mapName":"ColladoVillalba",
+  "south":40.62595,"west":-4.01084,"north":40.63125,"east":-4.00388,
+  "metersPerTile":1,
+  "settings":{
+    "preset":"city","seed":28400,"forest_seed":141226,
+    "true_map":1,"align_streets":0,"straight_roads":0,"rotate_degrees":0,
+    "building_alignment":"smart","square_buildings":14,"arch_style":"auto","region_override":"ES",
+    "apartment_furnishing":1,"parking_density":1,"spawn_density":10,
+    "zombies_per_resident":1,"vanilla_tiles":1,"project_russia_tiles":"off",
+    "landcover":"osm","elevation":"flat","hospitals":"osm","ne_context":0,
+    "climate_flavor":0,"fill_gaps":0,"fill_frontage":0
+  }
+}
