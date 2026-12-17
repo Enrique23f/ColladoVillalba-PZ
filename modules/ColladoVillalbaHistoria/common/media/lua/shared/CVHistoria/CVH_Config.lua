@@ -2,9 +2,12 @@
 -- 0.2 map (600 x 600) and shifted by OFFSET to the map in use (Mini Alpha 1: 8700 x 6600).
 CVH = CVH or {}
 
-CVH.VERSION = "0.4.0-alpha.1"
+CVH.VERSION = "0.4.1-dev"
 CVH.OFFSET = { x = 2700, y = 4200 }          -- set to 0,0 for the 0.2/0.3 600 m map
 CVH.MISSIONS_ENABLED = false                 -- Mini Alpha 1: no missions (code kept)
+-- Story-mode onboarding: welcome point, one basic kit, world map locked until the welcome talk.
+-- Sandbox play = enable only the base map mod (ColladoVillalba), or set this to false.
+CVH.ONBOARDING = true
 
 local O = CVH.OFFSET
 local function P(x, y) return { x = x + O.x, y = y + O.y } end
@@ -32,8 +35,28 @@ CVH.GUARDS = {
     P(272, 544), P(120, 560), P(117, 569), P(177, 595),
 }
 
--- Arrival: on the platform south of the station hall, next to the tracks, outdoors.
-CVH.SPAWN = { x = 235 + O.x, y = 556 + O.y, z = 0 }
+-- Northern edge of the first track (0.2 frame), sampled every 10 squares from the base-map
+-- BMP: the main platform runs between the station hall (y <= 545) and this line.
+CVH.RAIL_TOP = { [100] = 525, [110] = 525, [120] = 527, [130] = 530, [140] = 533, [150] = 535,
+    [160] = 537, [170] = 541, [180] = 541, [190] = 545, [200] = 545, [210] = 549, [220] = 549,
+    [230] = 553, [240] = 553, [250] = 557, [260] = 558, [270] = 561, [280] = 562 }
+function CVH.railTop(x)                      -- x in the map in use; returns y in the map in use
+    local lx = x - O.x
+    local a = math.max(100, math.min(270, math.floor(lx / 10) * 10))
+    local t = math.max(0, math.min(1, (lx - a) / 10))
+    return math.floor(CVH.RAIL_TOP[a] + (CVH.RAIL_TOP[a + 10] - CVH.RAIL_TOP[a]) * t + 0.5) + O.y
+end
+CVH.PLATFORM_DEPTH = 5                       -- paved platform squares north of the first track
+
+-- Arrival: on the main platform south of the station hall, outdoors, three squares from the edge.
+CVH.SPAWN = { x = 235 + O.x, y = 550 + O.y, z = 0 }
+-- Welcome point on the platform (placeholder for the welcome NPC), a few steps from the spawn.
+CVH.WELCOME = P(241, 549)
+CVH.KIT = { "Base.Bag_Schoolbag", "Base.WaterBottle", "Base.TinnedBeans", "Base.Crisps",
+            "Base.Bandage", "Base.Matches", "Base.HandTorch", "Base.Battery", "Base.Notebook", "Base.Pencil" }
+
+-- Floors (vanilla): plaza cobbles, platform slabs. Only natural (grass) floors are replaced.
+CVH.FLOOR = { plaza = "floors_exterior_tilesandstone_01_4", platform = "floors_exterior_tilesandstone_01_0" }
 
 -- Vanilla B42 sprites only.
 CVH.SPRITE = {
@@ -57,6 +80,7 @@ CVH.SPRITE = {
     roadblock = "street_decoration_01_56",
     barrel    = "location_military_generic_01_6",
     warning   = "location_military_generic_01_21",
+    welcome   = "location_military_generic_01_19",
 }
 
 local bx1, by1, bx2, by2 = 1e9, 1e9, -1e9, -1e9
@@ -80,7 +104,11 @@ function CVH.inSafezone(x, y)
     return inside
 end
 
+-- A gate opens the outline squares within one square of any listed gate square, so the opening
+-- stays contiguous where the outline is diagonal.
 function CVH.isGate(x, y)
-    for _, g in ipairs(CVH.GATES) do if g.x == x and g.y == y then return true end end
+    for _, g in ipairs(CVH.GATES) do
+        if math.abs(g.x - x) <= 1 and math.abs(g.y - y) <= 1 then return true end
+    end
     return false
 end
