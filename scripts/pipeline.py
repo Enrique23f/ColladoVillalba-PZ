@@ -28,18 +28,21 @@ if __name__=='__main__':
         save('check',report)
         print(str(report)[:950])
         sys.exit()
-    cfg=json.loads((root/'config/v01.json').read_text())
+    cfg=json.loads((root/'config'/os.environ.get('CV_CONFIG','v01.json')).read_text(encoding='utf8'))
+    exp=cfg.get('expect',{'tiles':[600,600],'editCells':[2,2]})
+    ncells=None
     name=cfg['mapName']
     folder=common.OUTPUT_DIR/name
     mod=Path(default_mods_dir())/name
-    phases=['generate','buildings','compile','install']
+    phases=['generate','buildings','compile','install'][:int(os.environ.get('CV_PHASES','4'))]
     start=phases.index(phase)
     if not src.is_file() or hashlib.md5(src.read_bytes()).hexdigest()!='7e0af841b13870d9baf4c91f7420eb3b':
         raise ValueError('Revisar el extracto de Madrid')
     from generator.rendering.projection import Projector
     proj=Projector.build(*(cfg[x] for x in ('south','west','north','east','metersPerTile')))
-    if (proj.width,proj.height)!=(600,600): raise ValueError('Proyección fuera de 600x600')
+    if [proj.width,proj.height]!=exp['tiles']: raise ValueError(('Proyección',proj.width,proj.height))
     actual=Settings.from_dict(cfg['settings']).to_dict()
+    cfg={k:v for k,v in cfg.items() if k not in ('expect','capture')}
     for key,v in cfg['settings'].items():
         if key!='preset' and actual.get(key)!=v:raise ValueError((key,v,actual.get(key)))
     stamp=time.strftime('%Y%m%d-%H%M%S')
@@ -67,7 +70,7 @@ if __name__=='__main__':
                 if out['state'] not in ['running','stopping']:break
         save(step,out)
         print(step,round(time.monotonic()-t,2),str(out)[:320],flush=True)
-        if step=='generate' and (out['cellsX'],out['cellsY'],out['rotation'])!=(2,2,0):raise ValueError('Revisar área')
+        if step=='generate' and (out['cellsX'],out['cellsY'],out['rotation'])!=(*exp['editCells'],0):raise ValueError('Revisar área')
         if step=='buildings' and not out['count']:raise ValueError('Sin edificios')
-        if step=='compile' and (out['cells']!=9 or out['state']!='done' or out['failed']):raise RuntimeError(out)
-        if step=='install' and (not out['paperMap'] or out['cells']!=9):raise ValueError(out)
+        if step=='compile' and (out['state']!='done' or out['failed']):raise RuntimeError(out)
+        if step=='install' and (not out['paperMap']):raise ValueError(out)

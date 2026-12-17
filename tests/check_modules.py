@@ -10,8 +10,18 @@ for mod in root.iterdir():
         t = lua.read_text(encoding="utf8")
         ok &= t.isascii() or all(l.lstrip().startswith("--") for l in t.splitlines() if not l.isascii())
 cfg = (root / "ColladoVillalbaHistoria/common/media/lua/shared/CVHistoria/CVH_Config.lua").read_text()
-z = dict(re.findall(r"(x1|y1|x2|y2) = (\d+)", cfg))
-sx, sy = map(int, re.search(r"SPAWN = \{ x = (\d+), y = (\d+)", cfg).groups())
-ok &= int(z["x1"]) <= sx <= int(z["x2"]) and int(z["y1"]) <= sy <= int(z["y2"])
-ok &= all(0 <= int(v) < 600 for v in z.values())
+ox, oy = map(int, re.search(r"OFFSET = \{ x = (\d+), y = (\d+)", cfg).groups())
+perim = cfg[cfg.index("CVH.PERIMETER"):cfg.index("}", cfg.index("CVH.PERIMETER") + 20) + 1]
+poly = [(int(a), int(b)) for a, b in re.findall(r"P\((\d+), (\d+)\)", perim)]
+sx, sy = map(int, re.search(r"SPAWN = \{ x = (\d+) \+ O.x, y = (\d+) \+ O.y", cfg).groups())
+def inside(x, y):
+    c, j = False, len(poly) - 1
+    for i, (ax, ay) in enumerate(poly):
+        bx, by = poly[j]
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax: c = not c
+        j = i
+    return c
+ok &= len(poly) >= 3 and inside(sx + .5, sy + .5)
+ok &= all(0 <= x < 600 and 0 <= y < 600 for x, y in poly)          # measured in the 0.2 frame
+ok &= "MISSIONS_ENABLED = false" in cfg
 print("Modules OK" if ok else "Modules FAIL"); sys.exit(0 if ok else 1)
