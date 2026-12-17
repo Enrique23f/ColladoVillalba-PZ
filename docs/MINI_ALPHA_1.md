@@ -42,6 +42,7 @@ Capturas en `logs/mini01` (no versionadas).
 | Alarma nocturna en la estación y poca luz | **Fallaba** → corregido; sin volver a probar |
 
 ## Limitaciones conocidas
+- **Valla:** los puestos de guardia y los bloques de los accesos sustituyen algunas casillas de barrera por piezas que se pueden saltar. Se ha corregido en `feature/station-onboarding` y se ha verificado con la prueba Lua.
 - 82 casillas del perímetro caen dentro de edificios y se dejan a sus muros. Sin comprobar que cierren por completo, sobre todo en el bloque de Maximino Idígoras y en el lateral este.
 - **Estacas:** son vallas de palos de una sola orientación, no pinchos reales.
 - **Sin tren estacionado:** B42 no tiene vagones como objeto.

@@ -2,6 +2,7 @@
 
 - **Probado en el juego** antes de las últimas correcciones: carga del mapa ampliado y del mapa completo, spawn en el andén, introducción, 0 zombis dentro del refugio, campamento, guardias, hospital, Alpedrete y monte, 44-60 FPS, sin errores Lua del módulo.
 - **Corregido sin probar:** huecos en los postes del perímetro, alarma nocturna en la estación, luz del vestíbulo.
+- **Defecto conocido (encontrado después, corregido en `feature/station-onboarding`):** los puestos de guardia y los bloques de los accesos ocupan algunas casillas del contorno con sacos y bloques que se pueden saltar. No son barreras, así que la valla no queda totalmente cerrada. Dentro, los zombis se siguen eliminando.
 - **Sin probar:** 82 tramos del perímetro dentro de edificios, colisiones de vehículos y carreteras largas, servidor dedicado, rendimiento con hordas.
 - Probado: empaquetado e instalación desde el ZIP en un perfil temporal.
 
