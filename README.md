@@ -1,5 +1,9 @@
 # Collado Villalba · Project Zomboid
 
+**Proyecto en ALPHA · 0.3.0-alpha.** Mapa jugable con defectos visuales conocidos y un modo historia inicial (*El último tren*) como módulo opcional. Nada es estable todavía. Estado real en [PROJECT_STATUS](PROJECT_STATUS.md) y tareas en [Issues](https://github.com/Enrique23f/ColladoVillalba-PZ/issues) y en el [Kanban](https://github.com/users/Enrique23f/projects).
+
+Módulos independientes: **mapa base** (`ColladoVillalba`, jugabilidad vanilla), **Villalba Architecture Tiles** (`tiles/`), **historia y refugio** (`modules/ColladoVillalbaHistoria`) y, en el futuro, **servidor**. Los rótulos de comercios reales solo se usan en copias locales. Esta versión pública lleva rótulos genéricos.
+
 [English](README.en.md) · [Descargas](https://github.com/Enrique23f/ColladoVillalba-PZ/releases) · [Cómo contribuir](CONTRIBUTING.md) · [Informar de un problema](https://github.com/Enrique23f/ColladoVillalba-PZ/issues/new/choose)
 
 Un mapa independiente de **600 × 600 metros** en la sierra de Madrid. Desde la estación se puede seguir Calle Real, cruzar el Guadarrama y buscar el Centro Comercial Canguro. El objetivo es que los vecinos reconozcan las calles y que los jugadores puedan recorrerlas en un mundo nuevo.

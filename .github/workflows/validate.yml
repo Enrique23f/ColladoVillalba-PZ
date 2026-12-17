@@ -19,6 +19,7 @@ jobs:
           python-version: '3.13'
       - run: python -m compileall -q scripts tests
       - run: python tests/validate.py
+      - run: python tests/check_modules.py
       - run: ./tests/install.ps1
         shell: powershell
       - run: ./tests/install.ps1

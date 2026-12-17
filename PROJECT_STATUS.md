@@ -1,3 +1,17 @@
+## 0.3.0-alpha · 17/12/2026 · alpha
+
+- **Probado en el juego** (perfil aislado, B42.23, `-safemode`): carga del mapa y de la hoja de tiles, spawn en la estación, limpieza de zombis en el refugio (64 eliminados), colocación de 142 objetos e introducción.
+- **Sin probar:** colisión de las barreras, aviso de misión completada, servidor dedicado, rendimiento con hordas, día y noche en el Canguro.
+- **Limitaciones:** rótulos cortados por profundidad, fachada escalonada, 24 huecos en el perímetro, pantalla de región aún visible. En el equipo de pruebas el mundo solo se dibuja con `-safemode`.
+
+## 0.2.2-alpha · alpha con defectos visuales conocidos
+
+Rótulos del Canguro cortados por profundidad y fachada escalonada. Objetivo visual: docs/img/objetivo-canguro-isometrico.jpg.
+
+## 0.2.1 · candidato de desarrollo
+
+[Informe y lista de comprobación](docs/REFINADO_021.md). Los tres hitos están compilados y revisados en render. Solo cambian dos lotpacks. Pendiente comprobar accesos, agua y rendimiento en un mundo nuevo. No instalado ni publicado.
+
 # Estado · 0.2 arquitectónica
 
 Candidato experimental compilado y verificado en disco. Pendiente de partida limpia. Área sin ampliar. Ver [informe 0.2](docs/AUDITORIA_02.md) y Atlas local en logs/v02/Atlas.html.

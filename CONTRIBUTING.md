@@ -28,3 +28,11 @@ git push -u origin building/estacion
 7. Espera la CI y la revisión del mantenedor antes de integrar. Identifica autores, permisos y fuentes. La licencia propia sigue pendiente. Consulta [condiciones](LICENSES.md) y [conducta](CODE_OF_CONDUCT.md).
 
 English contributions are welcome. Open an issue or fork the repository, create a topic branch, test and submit a pull request targeting main. Include provenance and permission for any material you add.
+
+## Flujo de trabajo (desde 0.3.0-alpha)
+- `main` es estable y está protegida: todo entra mediante pull request con CI en verde y revisión.
+- Una rama por funcionalidad (`feature/...`) o corrección (`fix/...`), enlazada a su issue y a su columna del [Kanban](https://github.com/users/Enrique23f/projects).
+- Respeta los módulos: mapa base (vanilla), `tiles/`, `modules/ColladoVillalbaHistoria` y, en el futuro, el servidor. Un módulo no debe incluir `media/maps/<mapa>/` del mapa base.
+- Antes del PR: `python tests/validate.py`, `python tests/check_modules.py` y, si cambia el juego, una partida nueva con capturas reales.
+- No subas logotipos ni rótulos de comercios reales sin permiso de sus titulares.
+- Los forks y las versiones alternativas son bienvenidos. Indica las diferencias en tu README.

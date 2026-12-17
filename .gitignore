@@ -30,3 +30,8 @@ dist/
 *.log
 *.pem
 *.key
+
+!docs/img/*.jpg
+tiles/brands_private.py
+docs/img/juego-022-canguro.jpg
+docs/img/objetivo-canguro-isometrico.jpg

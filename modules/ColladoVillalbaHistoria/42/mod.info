@@ -1,0 +1,5 @@
+name=Collado Villalba: El último tren
+id=ColladoVillalbaHistoria
+require=\ColladoVillalba
+description=Modo historia para Collado Villalba. Spawn fijo en la estación, refugio de supervivientes sin zombis, introducción y primera misión. Módulo separable: el mapa base funciona sin él.
+modversion=0.3.0-dev

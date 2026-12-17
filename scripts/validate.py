@@ -4,7 +4,13 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]
 k=Path(sys.executable).parents[2]
 g=root/'generated/ColladoVillalba'
-if '--v02' not in sys.argv:
+if '--v022' in sys.argv:
+    g=root/'compiled/v022/ColladoVillalba'
+    mod=root/'releases/v022/ColladoVillalba'
+elif '--v021' in sys.argv:
+    g=root/'compiled/v021/ColladoVillalba'
+    mod=root/'releases/v021/ColladoVillalba'
+elif '--v02' not in sys.argv:
     mod=Path(json.loads((root/'logs/install.json').read_text(encoding='utf8'))['modRoot'])
 if '--v02' in sys.argv:
     g=root/'compiled/v02/ColladoVillalba'

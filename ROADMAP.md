@@ -1,3 +1,13 @@
+# Hoja de ruta actual (17/12/2026)
+
+Proyecto en **alpha**. Tablero: [Kanban](https://github.com/users/Enrique23f/projects). Hitos en GitHub:
+- **0.3.1-alpha**: cerrar el refugio (huecos, colisiones), quitar el selector de región, pulir la introducción, investigar el fallo que obliga a `-safemode`.
+- **0.4.0**: fidelidad del Canguro (profundidad de rótulos, fachadas escalonadas) y estación según fotografías, Catastro y PNOA.
+- **0.5.0**: NPC de bienvenida, misiones principales, persistencia personal y global.
+- **0.6.0**: multijugador, protección de bases, antigriefing y construcción libre en la naturaleza.
+
+Sin ampliar territorio hasta cerrar 0.4.0.
+
 # Revisión del 14/12/2026
 
 La prioridad vigente es validar el Canguro y la estación en la misma superficie. La ampliación del centro antes prevista como 0.2 se aplaza sin número de versión. Las estimaciones históricas que siguen no autorizan la ampliación.

@@ -1,10 +1,14 @@
 """Checks on the compiled cells, not on render previews."""
 from pathlib import Path
-import json
+import json, sys
 from tools.render_lots import read_header,read_squares
 root=Path(__file__).resolve().parents[1]
 src=root/'generated/ColladoVillalba/lots'
 d=root/'compiled/v02/ColladoVillalba/lots'
+if '--v021' in sys.argv:
+    d=root/'compiled/v021/ColladoVillalba/lots'
+if '--v022' in sys.argv:
+    d=root/'compiled/v022/ColladoVillalba/lots'
 def check(ok,what):
     if not ok: raise ValueError(what)
     print('OK',what)
