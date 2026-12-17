@@ -1,3 +1,10 @@
+## 0.4.0-alpha.1 · 18/12/2026 · Mini Alpha 1 experimental
+
+- **Probado en el juego** antes de las últimas correcciones: carga del mapa ampliado y del mapa completo, spawn en el andén, introducción, 0 zombis dentro del refugio, campamento, guardias, hospital, Alpedrete y monte, 44-60 FPS, sin errores Lua del módulo.
+- **Corregido sin probar:** huecos en los postes del perímetro, alarma nocturna en la estación, luz del vestíbulo.
+- **Sin probar:** 82 tramos del perímetro dentro de edificios, colisiones de vehículos y carreteras largas, servidor dedicado, rendimiento con hordas.
+- Probado: empaquetado e instalación desde el ZIP en un perfil temporal.
+
 ## 0.3.0-alpha · 17/12/2026 · alpha
 
 - **Probado en el juego** (perfil aislado, B42.23, `-safemode`): carga del mapa y de la hoja de tiles, spawn en la estación, limpieza de zombis en el refugio (64 eliminados), colocación de 142 objetos e introducción.

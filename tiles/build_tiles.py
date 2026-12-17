@@ -77,11 +77,12 @@ SIGNS = {   # slot: (art, columns on x-y diagonals (odd), levels). Generic label
     "shop_e":  (lambda w: panel(w, "MODA", (246, 244, 238), DARK, font("ariblk.ttf", 34)), [45, 47], [0]),
     "main":    (main_sign, [41, 43, 45, 47, 49], [1, 2]),
 }
-try:                                   # local prototype only: real names and logo
-    import brands_private
-    brands_private.apply(globals())
-except ImportError:
-    pass
+if os.environ.get("VAT_PUBLIC") != "1":  # local prototype only: real names and logo
+    try:
+        import brands_private
+        brands_private.apply(globals())
+    except ImportError:
+        pass
 PILASTERS = []  # the stepped wall already reads as piers; see docs
 _UNUSED = [d for d in range(8, 52, 4) if not any(min(c) - 1 <= d <= max(c) + 1 for _, c, _ in SIGNS.values())]
 
@@ -253,4 +254,12 @@ def build(out_media, rail_ds=()):
 
 
 if __name__ == "__main__":
-    build(HERE / "media")
+    # python build_tiles.py [out_dir]; set VAT_PUBLIC=1 for the redistributable sheet (generic signs)
+    # Keep sprite indices stable: reuse the railing diagonals recorded by the last full build
+    # (scripts/refine022.py derives them from the map), so the compiled Canguro keeps matching.
+    recorded = (HERE / "placements.json").read_bytes()
+    rails = sorted({p["x"] - p["y"] for p in json.loads(recorded) if p["what"] == "railing"})
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "media"
+    place = build(out, rails)
+    if out != HERE / "media":                 # side builds must not rewrite the recorded placements
+        (HERE / "placements.json").write_bytes(recorded)

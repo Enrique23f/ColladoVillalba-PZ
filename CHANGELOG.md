@@ -1,3 +1,11 @@
+## 0.4.0-alpha.1 · 18/12/2026 · Mini Alpha 1 — El último tren (experimental)
+
+- Mapa ampliado de 8,7 × 6,6 km (57,4 km², 884 celdas), georreferenciado con OSM. El núcleo de la 0.2.2 conserva sus coordenadas relativas, con un desplazamiento de (+2700, +4200). [Detalles](docs/MINI_ALPHA_1.md).
+- Refugio de la estación: perímetro según el contorno real, accesos, puestos de guardia de marcador, campamento organizado y luces. Spawn en el andén; misión desactivada.
+- Hoja Villalba Architecture Tiles pública regenerada sin marcas (`VAT_PUBLIC=1`).
+- El instalador admite varios mods y se verifica con el ZIP real.
+- **Correcciones sin probar en el juego:** barrera continua (antes había postes que no bloqueaban), alarma de la estación desactivada dentro del refugio, más luz en el vestíbulo.
+
 ## 0.3.0-alpha · 17/12/2026 · El último tren
 
 - Nuevo módulo opcional `ColladoVillalbaHistoria`: spawn fijo en la estación, refugio sin zombis con perímetro de barreras vanilla, campamento, introducción narrativa y primera misión. [Detalles](docs/ESTACION_030.md).

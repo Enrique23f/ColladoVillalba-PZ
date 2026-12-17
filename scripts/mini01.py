@@ -8,7 +8,7 @@ procedural ones, so the Canguro, the station, the fountain and the custom tiles 
 Run with the KnoxMap venv and PYTHONPATH=<KnoxMap>:  python scripts/mini01.py [--package-only]
 """
 from pathlib import Path
-import json, shutil, sys, time, xml.etree.ElementTree as ET
+import json, os, shutil, subprocess, sys, time, xml.etree.ElementTree as ET
 from PIL import Image
 from tools import compile_map, make_map_mod
 
@@ -102,7 +102,11 @@ def package():
     MOD.mkdir(parents=True, exist_ok=True)
     make_map_mod.package(str(OUT), "Collado Villalba", MOD_ID, mods_dir=str(MOD))
     shutil.copyfile(ROOT / "releases/v02" / MOD_ID / "ATTRIBUTION.txt", MOD / MOD_ID / "ATTRIBUTION.txt")
-    shutil.copytree(ROOT / "tiles" / "media", MOD / MOD_ID / "common" / "media", dirs_exist_ok=True)
+    # Public build: generic signs only (no tiles/brands_private.py), rebuilt every time.
+    public = ROOT / "tiles" / "media_public"
+    env = dict(os.environ, VAT_PUBLIC="1")
+    subprocess.run([sys.executable, str(ROOT / "tiles" / "build_tiles.py"), str(public)], check=True, env=env)
+    shutil.copytree(public, MOD / MOD_ID / "common" / "media", dirs_exist_ok=True)
     for info in MOD.glob(MOD_ID + "/**/mod.info"):
         text = info.read_text(encoding="utf8").rstrip("\n")
         if "tiledef=" not in text:
