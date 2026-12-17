@@ -1,6 +1,6 @@
 # Collado Villalba · Project Zomboid
 
-**Proyecto en ALPHA · 0.3.0-alpha.** Mapa jugable con defectos visuales conocidos y un modo historia inicial (*El último tren*) como módulo opcional. Nada es estable todavía. Estado real en [PROJECT_STATUS](PROJECT_STATUS.md) y tareas en [Issues](https://github.com/Enrique23f/ColladoVillalba-PZ/issues) y en el [Kanban](https://github.com/users/Enrique23f/projects).
+**Proyecto en ALPHA · Mini Alpha 1 (v0.4.0-alpha.1, experimental).** Mapa de unos 57 km² (Villalba, Alpedrete, Los Negrales, Fontenebro, A-6 y monte) con el núcleo detallado de la 0.2.2. Incluye un modo historia opcional: llegas en tren a un refugio en la estación. Hay correcciones aún no probadas en el juego: consulta [PROJECT_STATUS](PROJECT_STATUS.md). [Descarga](https://github.com/Enrique23f/ColladoVillalba-PZ/releases/tag/v0.4.0-alpha.1) · [Instalación](INSTALL.md) · [Kanban](https://github.com/users/Enrique23f/projects/2)
 
 Módulos independientes: **mapa base** (`ColladoVillalba`, jugabilidad vanilla), **Villalba Architecture Tiles** (`tiles/`), **historia y refugio** (`modules/ColladoVillalbaHistoria`) y, en el futuro, **servidor**. Los rótulos de comercios reales solo se usan en copias locales. Esta versión pública lleva rótulos genéricos.
 

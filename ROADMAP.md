@@ -1,6 +1,6 @@
 # Hoja de ruta actual (17/12/2026)
 
-Proyecto en **alpha**. Tablero: [Kanban](https://github.com/users/Enrique23f/projects). Hitos en GitHub:
+Proyecto en **alpha**. Publicado: Mini Alpha 1 (v0.4.0-alpha.1). En curso: `feature/station-onboarding` (estación según fotos, andén, plaza, tutorial, NPC). Tablero: [Kanban](https://github.com/users/Enrique23f/projects). Hitos en GitHub:
 - **0.3.1-alpha**: cerrar el refugio (huecos, colisiones), quitar el selector de región, pulir la introducción, investigar el fallo que obliga a `-safemode`.
 - **0.4.0**: fidelidad del Canguro (profundidad de rótulos, fachadas escalonadas) y estación según fotografías, Catastro y PNOA.
 - **0.5.0**: NPC de bienvenida, misiones principales, persistencia personal y global.

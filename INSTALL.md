@@ -1,4 +1,8 @@
-# Instalación de la 0.2 en Windows
+# Instalación de Mini Alpha 1 (v0.4.0-alpha.1) en Windows
+
+Experimental. Descarga `ColladoVillalba-PZ-v0.4.0-alpha.1.zip` desde [la release](https://github.com/Enrique23f/ColladoVillalba-PZ/releases/tag/v0.4.0-alpha.1), comprueba su SHA-256 y extráelo fuera de Zomboid. Ejecuta `Instalar.bat`. Instala y verifica dos mods: **ColladoVillalba** (mapa de 8,7 × 6,6 km) y **ColladoVillalbaHistoria** (refugio de la estación, opcional). Actívalos en Mods y crea un mundo **nuevo**. Para jugar sin historia ni refugio activa solo ColladoVillalba. El mapa ampliado no es compatible con partidas de la 0.2 o la 0.3. Si el mundo se ve negro, prueba el modo de compatibilidad (`-safemode`), ver la incidencia #17.
+
+## Instrucciones generales (heredadas de la 0.2)
 
 Versión experimental dirigida a Project Zomboid 42.22.2. Cierra el juego. Descarga el ZIP del mod en Releases, comprueba el SHA-256 publicado y extrae todo fuera de Zomboid. No uses el ZIP de código fuente.
 

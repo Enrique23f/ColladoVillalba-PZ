@@ -1,0 +1,79 @@
+{
+ "mapName": "CVMini01",
+ "south": 40.6107663,
+ "west": -4.0424956,
+ "north": 40.6683055,
+ "east": -3.9405798,
+ "metersPerTile": 1,
+ "settings": {
+  "preset": "city",
+  "seed": 28400,
+  "forest_seed": 141226,
+  "true_map": 1,
+  "align_streets": 0,
+  "straight_roads": 0,
+  "rotate_degrees": 0,
+  "building_alignment": "smart",
+  "square_buildings": 14,
+  "arch_style": "auto",
+  "region_override": "ES",
+  "apartment_furnishing": 1,
+  "parking_density": 1,
+  "spawn_density": 10,
+  "zombies_per_resident": 1,
+  "vanilla_tiles": 1,
+  "project_russia_tiles": "off",
+  "landcover": "osm",
+  "elevation": "flat",
+  "hospitals": "osm",
+  "ne_context": 0,
+  "climate_flavor": 0,
+  "fill_gaps": 0,
+  "fill_frontage": 0
+ },
+ "expect": {
+  "tiles": [
+   8700,
+   6600
+  ],
+  "editCells": [
+   29,
+   22
+  ],
+  "offsetFromV01": [
+   2700,
+   4200
+  ]
+ },
+ "capture": {
+  "image": "Google Maps satélite (referencia del usuario, no se versiona)",
+  "georef": {
+   "Planetocio": [
+    40.63706,
+    -4.01688
+   ],
+   "Hospital General": [
+    40.6546,
+    -4.0011
+   ],
+   "Carrefour": [
+    40.63643,
+    -4.00785
+   ],
+   "Peñacovacha": [
+    40.65076,
+    -3.94275
+   ],
+   "Alpedrete": [
+    40.65993,
+    -4.02514
+   ]
+  },
+  "extent": {
+   "south": 40.61099,
+   "west": -4.04241,
+   "north": 40.66523,
+   "east": -3.94037
+  }
+ }
+}
