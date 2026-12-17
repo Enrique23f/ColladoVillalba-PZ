@@ -3,25 +3,33 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify
+        required: true
 permissions:
   contents: read
 jobs:
   archive:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - name: Fetch and verify v0.2
+      - name: Download, verify and install the release ZIP
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          gh release download v0.2 -p 'ColladoVillalba-PZ-v0.2.zip*'
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p "ColladoVillalba-PZ-$($env:TAG).zip*"
           if ($LASTEXITCODE) { throw 'Download failed' }
-          $zip = 'ColladoVillalba-PZ-v0.2.zip'
+          $zip = "ColladoVillalba-PZ-$($env:TAG).zip"
           if ((Get-FileHash $zip).Hash -ne (Get-Content "$zip.sha256").Split(' ')[0]) { throw 'SHA-256 mismatch' }
-          python tests/validate.py $zip
+          Expand-Archive $zip release
+          $profileDir = Join-Path $env:RUNNER_TEMP 'pz profile'
+          New-Item -ItemType Directory "$profileDir\Saves" | Out-Null
+          & .\release\Install-ColladoVillalba.ps1 -UserFolder $profileDir
+          if (!(Test-Path "$profileDir\mods\ColladoVillalba\42\mod.info")) { throw 'Map mod not installed' }
+          $manifest = Get-Content .\release\manifest.json -Raw | ConvertFrom-Json
+          foreach ($m in $manifest.PSObject.Properties.Name) {
+            if (!(Test-Path "$profileDir\mods\$m\42\mod.info")) { throw "$m not installed" }
+          }
+          Write-Host "Release $env:TAG verified and installed"
