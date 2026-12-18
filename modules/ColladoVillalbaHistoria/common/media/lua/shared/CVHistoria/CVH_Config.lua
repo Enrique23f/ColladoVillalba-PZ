@@ -2,9 +2,16 @@
 -- 0.2 map (600 x 600) and shifted by OFFSET to the map in use (Mini Alpha 1: 8700 x 6600).
 CVH = CVH or {}
 
-CVH.VERSION = "0.4.0-alpha.1"
+CVH.VERSION = "0.4.1-dev"
 CVH.OFFSET = { x = 2700, y = 4200 }          -- set to 0,0 for the 0.2/0.3 600 m map
 CVH.MISSIONS_ENABLED = false                 -- Mini Alpha 1: no missions (code kept)
+-- Story-mode onboarding: welcome point, one basic kit, world map locked until the welcome talk.
+-- Sandbox play = enable only the base map mod (ColladoVillalba), or set this to false.
+CVH.ONBOARDING = true
+-- Story mode skips the new-world region screen and picks the Collado Villalba region (name and
+-- seed keep their defaults). Sandbox play: enable only the base map, which keeps the vanilla screen.
+CVH.SKIP_REGION_SELECT = true
+CVH.REGION_NAME = "Collado Villalba"
 
 local O = CVH.OFFSET
 local function P(x, y) return { x = x + O.x, y = y + O.y } end
@@ -32,8 +39,49 @@ CVH.GUARDS = {
     P(272, 544), P(120, 560), P(117, 569), P(177, 595),
 }
 
--- Arrival: on the platform south of the station hall, next to the tracks, outdoors.
-CVH.SPAWN = { x = 235 + O.x, y = 556 + O.y, z = 0 }
+-- Northern edge of the first track (0.2 frame), sampled every 10 squares from the base-map
+-- BMP: the main platform runs between the station hall (y <= 545) and this line.
+CVH.RAIL_TOP = { [100] = 525, [110] = 525, [120] = 527, [130] = 530, [140] = 533, [150] = 535,
+    [160] = 537, [170] = 541, [180] = 541, [190] = 545, [200] = 545, [210] = 549, [220] = 549,
+    [230] = 553, [240] = 553, [250] = 557, [260] = 558, [270] = 561, [280] = 562 }
+function CVH.railTop(x)                      -- x in the map in use; returns y in the map in use
+    local lx = x - O.x
+    local a = math.max(100, math.min(270, math.floor(lx / 10) * 10))
+    local t = math.max(0, math.min(1, (lx - a) / 10))
+    return math.floor(CVH.RAIL_TOP[a] + (CVH.RAIL_TOP[a + 10] - CVH.RAIL_TOP[a]) * t + 0.5) + O.y
+end
+CVH.PLATFORM_DEPTH = 5                       -- paved platform squares north of the first track
+
+-- Station hall (building 0183 of the 0.2 map, rotated 14 degrees): ground-floor row spans, 0.2
+-- frame. The south-west face looks onto the tracks (platform door 226,543, entered from the
+-- west); the north-west face onto the plaza (door 231,525).
+CVH.STATION_SPANS = { [517] = { 238, 242 }, [518] = { 237, 242 }, [519] = { 236, 243 }, [520] = { 236, 243 },
+    [521] = { 235, 243 }, [522] = { 234, 244 }, [523] = { 233, 244 }, [524] = { 232, 244 }, [525] = { 231, 245 },
+    [526] = { 230, 245 }, [527] = { 229, 245 }, [528] = { 228, 246 }, [529] = { 228, 246 }, [530] = { 227, 246 },
+    [531] = { 226, 247 }, [532] = { 225, 247 }, [533] = { 224, 247 }, [534] = { 223, 248 }, [535] = { 222, 247 },
+    [536] = { 221, 246 }, [537] = { 220, 245 }, [538] = { 219, 246 }, [539] = { 219, 247 }, [540] = { 218, 248 },
+    [541] = { 217, 249 }, [542] = { 222, 250 }, [543] = { 226, 251 }, [544] = { 231, 251 }, [545] = { 235, 252 },
+    [546] = { 245, 252 }, [547] = { 246, 252 }, [548] = { 247, 251 }, [549] = { 249, 250 } }
+-- Notch in the south face (outdoor squares inside the spans).
+CVH.STATION_HOLES = { [543] = { 241, 241 }, [544] = { 240, 242 }, [545] = { 239, 243 } }
+function CVH.inStation(x, y)
+    local lx, ly = x - O.x, y - O.y
+    local s, h = CVH.STATION_SPANS[ly], CVH.STATION_HOLES[ly]
+    if s == nil or lx < s[1] or lx > s[2] then return false end
+    return h == nil or lx < h[1] or lx > h[2]
+end
+CVH.STATION_DOORS = { platform = P(225, 543), plaza = P(230, 525) }   -- outdoor square in front of each door
+
+-- Arrival: on the platform, outdoors, by the tracks and four steps from the platform door.
+CVH.SPAWN = { x = 224 + O.x, y = 547 + O.y, z = 0 }
+-- Route: platform -> hall -> coordinator -> plaza. Coordinator desk inside the hall (lobby).
+CVH.WELCOME = P(231, 537)
+CVH.COORDINATOR = P(231, 536)
+CVH.KIT = { "Base.Bag_Schoolbag", "Base.WaterBottle", "Base.TinnedBeans", "Base.Crisps",
+            "Base.Bandage", "Base.Matches", "Base.HandTorch", "Base.Battery", "Base.Notebook", "Base.Pencil" }
+
+-- Floors (vanilla): plaza cobbles, platform slabs. Only natural (grass) floors are replaced.
+CVH.FLOOR = { plaza = "floors_exterior_tilesandstone_01_4", platform = "floors_exterior_tilesandstone_01_0" }
 
 -- Vanilla B42 sprites only.
 CVH.SPRITE = {
@@ -57,6 +105,15 @@ CVH.SPRITE = {
     roadblock = "street_decoration_01_56",
     barrel    = "location_military_generic_01_6",
     warning   = "location_military_generic_01_21",
+    welcome   = "location_military_generic_01_19",
+    canopy    = { "walls_decoration_01_68", "walls_decoration_01_70" },   -- awning on a north wall, facing south
+    mannequin = { male = "location_shop_mall_01_68", female = "location_shop_mall_01_65" },
+}
+-- Mannequins wear real items (the script "outfit" does not dress a placed mannequin in B42.23).
+CVH.WARDROBE = {
+    CVHGuard = { "Base.Hat_Army", "Base.Jacket_ArmyCamoGreen", "Base.Trousers_CamoGreen", "Base.Vest_BulletArmy",
+                 "Base.Shoes_ArmyBoots" },
+    CVHCoordinator = { "Base.Hat_Beret", "Base.Tshirt_ArmyGreen", "Base.Trousers_ArmyService", "Base.Shoes_ArmyBoots" },
 }
 
 local bx1, by1, bx2, by2 = 1e9, 1e9, -1e9, -1e9
@@ -80,7 +137,11 @@ function CVH.inSafezone(x, y)
     return inside
 end
 
+-- A gate opens the outline squares within one square of any listed gate square, so the opening
+-- stays contiguous where the outline is diagonal.
 function CVH.isGate(x, y)
-    for _, g in ipairs(CVH.GATES) do if g.x == x and g.y == y then return true end end
+    for _, g in ipairs(CVH.GATES) do
+        if math.abs(g.x - x) <= 1 and math.abs(g.y - y) <= 1 then return true end
+    end
     return false
 end
