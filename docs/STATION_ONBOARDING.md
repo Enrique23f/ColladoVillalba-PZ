@@ -64,3 +64,22 @@ No se fusiona hasta que pase la prueba en el juego.
   **Corregido en esta rama** (`CVH_SkipRegion.lua`): con el módulo de historia activo, la pantalla elige la región «Collado Villalba» y avanza sola, una vez por partida nueva. Si se pulsa Atrás en la pantalla siguiente se vuelve a ver la vanilla. Si no encuentra la región o falla, se queda la pantalla vanilla.
   Sin el módulo de historia (sandbox), todo sigue siendo vanilla. El spawn en el andén lo hace `CVH_Spawn` (`OnNewGame`).
   Cubierto por `tests/lua_layout.py`, que simula el salto, el Atrás, una nueva partida y la carga de un guardado. **Sin probar en el juego.**
+
+## Estación y recorrido de llegada (18/12/2026, sin probar en el juego)
+- **Geometría real:** el vestíbulo es el edificio 0183 del mapa 0.2, girado 14° (`ColladoVillalba_0183.tbx`). Su huella está en `CVH.STATION_SPANS`/`STATION_HOLES` y el test la compara casilla a casilla con el TBX cuando está compilado.
+  La cara suroeste da a las vías, con la puerta del andén en 226,543; la cara noroeste da a la plaza, con la puerta en 231,525.
+- **Recorrido:** spawn en el andén (224,547), fuera del edificio, a 3 casillas del balasto y a 4 de la puerta → vestíbulo → mesa de bienvenida con la coordinadora (231,537) → puerta de la plaza → campamento.
+  Las puertas del vestíbulo se abren siempre, sin llave; cada puerta tiene foco y señal. El test comprueba el recorrido.
+- **Marquesina:** toldos vanilla (`walls_decoration_01_68/70`, Facing S) en las casillas exteriores pegadas a la cara sur del vestíbulo, en toda su longitud. **Sin verificar** su orientación ni su profundidad en el juego. Si no sirven, se hará un tile propio.
+- **Guardias y coordinadora:** maniquíes vanilla vestidos (`media/scripts/CVH_mannequins.txt`):
+  - guardias con `ArmyCamoGreen` en los 9 puestos;
+  - coordinadora con `ArmyInstructor`.
+
+  Son marcadores estáticos sin IA, a la espera de la decisión sobre Bandits. Los jugadores pueden cogerlos como muebles, una limitación conocida.
+- **Cristales:** las ventanas rotas de los edificios del refugio se reparan al cargar, excepto en los tramos del perímetro, que van con chapa.
+- **Mapa progresivo:** al hablar con la coordinadora se revela solo el refugio en el mapa (`WorldMapVisited:setKnownInSquares`); el resto se descubre al explorar, como en vanilla.
+- **Visibilidad:** luces permanentes del módulo dentro y fuera. Las «sombras negras» son el cono de visión y la oscuridad de las zonas no vistas, mecánicas vanilla globales que no se tocan (pedido explícito). Tampoco se modifica el clima.
+- **Tren estacionado:** no hay sprites de vagones en las definiciones de tiles de B42.23 (búsqueda por nombre y por `CustomName`). Queda como tile propio pendiente.
+- **Reconstrucción de la volumetría, la fachada, la cubierta y la pasarela:** no se ha hecho. Exige rehacer el lote del edificio y recompilar el mapa, y conviene validar antes en el juego la técnica de profundidad de los tiles propios (issue #2).
+- **Render externo:** `logs/mini01/plano-refugio.png` y `plano-refugio-estacion.png`. Son planos, no capturas del juego.
+- **Instalación de desarrollo:** el módulo de esta rama está instalado en el perfil del jugador sobre la Mini Alpha 1, y los dos mods están activados en `mods/default.txt`. La versión pública del módulo queda en `ColladoVillalba-backups`.

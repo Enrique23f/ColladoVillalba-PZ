@@ -47,11 +47,27 @@ def run():
     errors = []
     if not inside(sp.x, sp.y): errors.append("spawn outside the refuge")
     if not inside(w.x, w.y): errors.append("welcome point outside the refuge")
-    for name, p in (("spawn", sp), ("welcome", w)):
-        top = CVH.railTop(p.x)
-        if not (top - 1 - CVH.PLATFORM_DEPTH <= p.y < top - 1):
-            errors.append(f"{name} not on the platform strip (y {p.y}, rail {top})")
-    if abs(sp.x - w.x) + abs(sp.y - w.y) > 10: errors.append("welcome point far from the spawn")
+    top = CVH.railTop(sp.x)
+    if not (top - 1 - CVH.PLATFORM_DEPTH <= sp.y < top - 1):
+        errors.append(f"spawn not on the platform strip (y {sp.y}, rail {top})")
+    if CVH.inStation(sp.x, sp.y): errors.append("spawn inside the station hall")
+    # route: platform -> platform door -> coordinator (inside) -> plaza door
+    d = CVH.STATION_DOORS
+    for n, q in (("platform door", d.platform), ("plaza door", d.plaza)):
+        if CVH.inStation(q.x, q.y) or not CVH.inStation(q.x + 1, q.y): errors.append(f"{n} square not just outside a west door")
+        if not inside(q.x, q.y): errors.append(f"{n} outside the refuge")
+    for n, q in (("welcome desk", w), ("coordinator", CVH.COORDINATOR)):
+        if not CVH.inStation(q.x, q.y): errors.append(f"{n} not inside the hall")
+    if abs(sp.x - d.platform.x) + abs(sp.y - d.platform.y) > 8: errors.append("spawn far from the platform door")
+    figures = {tuple(map(int, k.split(","))): v for k, v in CVH.FIGURES.items()}
+    if sum(v == "CVHGuard" for v in figures.values()) != len(list(CVH.GUARDS.values())): errors.append("a guard post has no figure")
+    for (x, y), v in figures.items():
+        if not inside(x, y): errors.append(f"figure {v} at {x},{y} outside the refuge")
+        if (x, y) in layout: errors.append(f"figure {v} shares {x},{y} with an object")
+    # nothing placed on the hall footprint except the desk and radio
+    desk = {(w.x, w.y), (w.x + 1, w.y)}
+    for (x, y) in layout:
+        if CVH.inStation(x, y) and (x, y) not in desk: errors.append(f"object inside the hall at {x},{y}")
     if len(list(CVH.KIT.values())) != len(set(CVH.KIT.values())): errors.append("kit duplicates")
     if CVH.ONBOARDING is not True: errors.append("onboarding disabled")
     # fence: every polygon square on the outline is a barrier, a gate, or 4-connected to the next
@@ -97,18 +113,27 @@ def run():
         return first, sel, second, clicks
     """)
     if tuple(skip) != (1, 3, 1, 2): errors.append(f"region skip behaves wrong {tuple(skip)}")
+    # the station spans must match the compiled building when it is available (local check)
+    tbx = ROOT / "compiled/v022/ColladoVillalba/buildings/ColladoVillalba_0183.tbx"
+    if tbx.exists():
+        import xml.etree.ElementTree as ET
+        fl = ET.parse(tbx).getroot().findall("floor")[0]
+        grid = [[int(v) for v in r.strip().split(",") if v] for r in fl.find("rooms").text.strip().split("\n")]
+        for yy, row in enumerate(grid):
+            for xx, v in enumerate(row):
+                gx, gy = 210 + xx + CVH.OFFSET.x, 510 + yy + CVH.OFFSET.y
+                if bool(v) != bool(CVH.inStation(gx, gy)): errors.append(f"station span mismatch at {gx},{gy}"); break
     stats = dict(objects=len(layout), fence=len(fence), gates=len(gates), lights=len(lights),
                  spawn=(sp.x, sp.y), welcome=(w.x, w.y))
     return CVH, layout, lights, stats, errors
 
 
-def render(CVH, layout, lights, out):
+def render(CVH, layout, lights, out, box=None, s=6):
     from PIL import Image, ImageDraw
     ox, oy = CVH.OFFSET.x, CVH.OFFSET.y
     base = ROOT / "compiled/v022/ColladoVillalba/ColladoVillalba.bmp"
     b = CVH.BOUNDS
-    x0, y0, x1, y1 = b.x1 - 12, b.y1 - 12, b.x2 + 12, b.y2 + 12
-    s = 6
+    x0, y0, x1, y1 = box or (b.x1 - 12, b.y1 - 12, b.x2 + 12, b.y2 + 12)
     if base.exists():
         img = Image.open(base).convert("RGB").crop((x0 - ox, y0 - oy, x1 - ox, y1 - oy))
     else:
@@ -122,13 +147,23 @@ def render(CVH, layout, lights, out):
             if CVH.inSafezone(x, y) and y < top - 1:
                 c = (200, 190, 170, 70) if y < top - 1 - CVH.PLATFORM_DEPTH else (235, 235, 235, 110)
                 d.rectangle(((x - x0) * s, (y - y0) * s, (x - x0 + 1) * s - 1, (y - y0 + 1) * s - 1), fill=c)
+    def sqr(x, y, c):
+        d.rectangle(((x - x0) * s, (y - y0) * s, (x - x0 + 1) * s - 1, (y - y0 + 1) * s - 1), fill=c)
+    for x in range(x0, x1):                       # station hall and platform awning
+        for y in range(y0, y1):
+            if CVH.inStation(x, y): sqr(x, y, (70, 70, 80, 230))
+            elif CVH.inStation(x, y - 1) and y - CVH.OFFSET.y >= 541: sqr(x, y, (90, 200, 220, 200))
+    for k, v in CVH.FIGURES.items():
+        x, y = map(int, k.split(","))
+        sqr(x, y, (230, 0, 230) if v == "CVHCoordinator" else (0, 110, 40))
+    for q in CVH.STATION_DOORS.values(): sqr(q.x, q.y, (255, 255, 255))
     colours = {S.barrierNS: (200, 30, 30), S.barrierWE: (200, 30, 30), S.stake: (120, 60, 20),
                S.jersey: (160, 160, 160), S.lamp: (255, 230, 120), S.flood: (255, 255, 200),
                S.bench: (90, 60, 30), S.welcome: (0, 200, 255)}
     for (x, y), v in layout.items():
         c = colours.get(v, (255, 140, 0))
         d.rectangle(((x - x0) * s, (y - y0) * s, (x - x0 + 1) * s - 1, (y - y0 + 1) * s - 1), fill=c)
-    for (x, y), inner in lights.items():
+    for (x, y), inner in (lights.items() if box is None else ()):
         r = 9 * s
         d.ellipse(((x - x0) * s - r, (y - y0) * s - r, (x - x0) * s + r, (y - y0) * s + r),
                   fill=(255, 240, 150, 22), outline=(255, 240, 150, 60))
@@ -138,7 +173,8 @@ def render(CVH, layout, lights, out):
     d.ellipse(((sp.x - x0) * s - 10, (sp.y - y0) * s - 10, (sp.x - x0) * s + 10, (sp.y - y0) * s + 10),
               fill=(30, 90, 255), outline=(255, 255, 255))
     d.text((10, 10), "Render externo (plano), no captura del juego. Azul: spawn; cian: bienvenida; verde: guardias;\n"
-           "rojo: valla; naranja: campamento; claro: andén pavimentado; beige: plaza adoquinada", fill=(255, 255, 255))
+           "rojo: valla; naranja: campamento; claro: andén; beige: plaza; gris: vestíbulo; celeste: marquesina;\n"
+           "blanco: puertas; magenta: coordinadora; verde oscuro: guardias (maniquíes)", fill=(255, 255, 255))
     img.save(out)
 
 
@@ -146,7 +182,11 @@ if __name__ == "__main__":
     CVH, layout, lights, stats, errors = run()
     print(json.dumps(stats))
     if "--render" in sys.argv:
-        render(CVH, layout, lights, sys.argv[sys.argv.index("--render") + 1])
+        out = sys.argv[sys.argv.index("--render") + 1]
+        render(CVH, layout, lights, out)
+        o = CVH.OFFSET
+        render(CVH, layout, lights, out.replace(".png", "-estacion.png"),
+               (205 + o.x, 505 + o.y, 265 + o.x, 565 + o.y), 14)
     if errors:
         raise SystemExit("Lua layout: " + "; ".join(errors))
     print("Lua layout OK")

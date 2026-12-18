@@ -52,10 +52,31 @@ function CVH.railTop(x)                      -- x in the map in use; returns y i
 end
 CVH.PLATFORM_DEPTH = 5                       -- paved platform squares north of the first track
 
--- Arrival: on the main platform south of the station hall, outdoors, three squares from the edge.
-CVH.SPAWN = { x = 235 + O.x, y = 550 + O.y, z = 0 }
--- Welcome point on the platform (placeholder for the welcome NPC), a few steps from the spawn.
-CVH.WELCOME = P(241, 549)
+-- Station hall (building 0183 of the 0.2 map, rotated 14 degrees): ground-floor row spans, 0.2
+-- frame. The south-west face looks onto the tracks (platform door 226,543, entered from the
+-- west); the north-west face onto the plaza (door 231,525).
+CVH.STATION_SPANS = { [517] = { 238, 242 }, [518] = { 237, 242 }, [519] = { 236, 243 }, [520] = { 236, 243 },
+    [521] = { 235, 243 }, [522] = { 234, 244 }, [523] = { 233, 244 }, [524] = { 232, 244 }, [525] = { 231, 245 },
+    [526] = { 230, 245 }, [527] = { 229, 245 }, [528] = { 228, 246 }, [529] = { 228, 246 }, [530] = { 227, 246 },
+    [531] = { 226, 247 }, [532] = { 225, 247 }, [533] = { 224, 247 }, [534] = { 223, 248 }, [535] = { 222, 247 },
+    [536] = { 221, 246 }, [537] = { 220, 245 }, [538] = { 219, 246 }, [539] = { 219, 247 }, [540] = { 218, 248 },
+    [541] = { 217, 249 }, [542] = { 222, 250 }, [543] = { 226, 251 }, [544] = { 231, 251 }, [545] = { 235, 252 },
+    [546] = { 245, 252 }, [547] = { 246, 252 }, [548] = { 247, 251 }, [549] = { 249, 250 } }
+-- Notch in the south face (outdoor squares inside the spans).
+CVH.STATION_HOLES = { [543] = { 241, 241 }, [544] = { 240, 242 }, [545] = { 239, 243 } }
+function CVH.inStation(x, y)
+    local lx, ly = x - O.x, y - O.y
+    local s, h = CVH.STATION_SPANS[ly], CVH.STATION_HOLES[ly]
+    if s == nil or lx < s[1] or lx > s[2] then return false end
+    return h == nil or lx < h[1] or lx > h[2]
+end
+CVH.STATION_DOORS = { platform = P(225, 543), plaza = P(230, 525) }   -- outdoor square in front of each door
+
+-- Arrival: on the platform, outdoors, by the tracks and four steps from the platform door.
+CVH.SPAWN = { x = 224 + O.x, y = 547 + O.y, z = 0 }
+-- Route: platform -> hall -> coordinator -> plaza. Coordinator desk inside the hall (lobby).
+CVH.WELCOME = P(231, 537)
+CVH.COORDINATOR = P(231, 536)
 CVH.KIT = { "Base.Bag_Schoolbag", "Base.WaterBottle", "Base.TinnedBeans", "Base.Crisps",
             "Base.Bandage", "Base.Matches", "Base.HandTorch", "Base.Battery", "Base.Notebook", "Base.Pencil" }
 
@@ -85,6 +106,8 @@ CVH.SPRITE = {
     barrel    = "location_military_generic_01_6",
     warning   = "location_military_generic_01_21",
     welcome   = "location_military_generic_01_19",
+    canopy    = { "walls_decoration_01_68", "walls_decoration_01_70" },   -- awning on a north wall, facing south
+    mannequin = { male = "location_shop_mall_01_68", female = "location_shop_mall_01_65" },
 }
 
 local bx1, by1, bx2, by2 = 1e9, 1e9, -1e9, -1e9

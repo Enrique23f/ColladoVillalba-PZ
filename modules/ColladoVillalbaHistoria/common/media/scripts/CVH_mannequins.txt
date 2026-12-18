@@ -1,0 +1,26 @@
+module Base
+{
+    /* El ultimo tren: static placeholders for the guards and the refuge coordinator (vanilla
+       mannequins dressed with vanilla outfits) until B42 NPCs are viable. */
+    mannequin CVHGuard
+    {
+        female = false,
+        model = MaleBody,
+        texture = M_Mannequin_White,
+        animSet = mannequin,
+        animState = male,
+        pose = pose01,
+        outfit = ArmyCamoGreen,
+    }
+
+    mannequin CVHCoordinator
+    {
+        female = true,
+        model = FemaleBody,
+        texture = F_Mannequin_White,
+        animSet = mannequin,
+        animState = female,
+        pose = pose02,
+        outfit = ArmyInstructor,
+    }
+}

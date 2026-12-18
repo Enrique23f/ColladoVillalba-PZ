@@ -110,11 +110,20 @@ for x = 214, 262, 8 do
     if (x / 8) % 2 == 0 then put(p.x, p.y, S.bench) else put(p.x, p.y, S.lamp) end
     light(p.x, p.y + 1, 1, 0.95, 0.85, 10)
 end
+-- welcome desk inside the hall: table and radio; the coordinator stands behind it (mannequin)
+local inside = {}                                   -- objects allowed inside buildings
 do
     local w = CVH.WELCOME
-    putFree(w.x, w.y, S.table); putFree(w.x + 1, w.y, S.radio); putFree(w.x, w.y - 1, S.welcome)
-    putFree(w.x - 1, w.y - 1, S.flood); light(w.x, w.y, 1, 1, 0.9, 12)
+    put(w.x, w.y, S.table, true); put(w.x + 1, w.y, S.radio, true)
+    inside[key(w.x, w.y)] = true; inside[key(w.x + 1, w.y)] = true
+    lights[key(w.x, w.y)] = { 1, 1, 0.9, 10, true }
+    for _, d in pairs(CVH.STATION_DOORS) do light(d.x, d.y, 1, 0.95, 0.85, 9); putFree(d.x - 1, d.y + 1, S.welcome) end
 end
+-- mannequins: guards at every post, coordinator behind the desk
+local figures = {}
+for _, g in ipairs(CVH.POSTS) do figures[key(g.x, g.y)] = "CVHGuard" end
+figures[key(CVH.COORDINATOR.x, CVH.COORDINATOR.y)] = "CVHCoordinator"
+CVH.FIGURES = figures
 
 -- 24 h lighting: a light every 10 squares over the whole refuge (outdoors only, see below)
 for x = CVH.BOUNDS.x1, CVH.BOUNDS.x2, 8 do
@@ -182,14 +191,58 @@ local function secureOpenings(sq)
     end
 end
 
-local function prepare(sq)
-    if sq:getBuilding() then return false end              -- building walls already close it
+local function prepare(sq, allowInside)
+    if sq:getBuilding() and not allowInside then return false end   -- building walls already close it
     local objs = sq:getObjects()
     for i = objs:size() - 1, 1, -1 do
         local o = objs:get(i)
         if clearable(o) then sq:transmitRemoveItemFromSquare(o) end
     end
     return sq:getFloor() ~= nil and not sq:isSolid() and not sq:isSolidTrans()
+end
+
+-- Station: doors open to everyone, platform awning along the south-west face.
+local function stationSquare(sq)
+    local x, y = sq:getX(), sq:getY()
+    local md = sq:getModData()
+    if md.cvhStation == CVH.VERSION then return end
+    md.cvhStation = CVH.VERSION
+    if CVH.inStation(x, y) then
+        local objs = sq:getObjects()
+        for i = 0, objs:size() - 1 do
+            local o = objs:get(i)
+            if instanceof(o, "IsoDoor") then o:setIsLocked(false); o:setLockedByKey(false) end
+        end
+    elseif not sq:getBuilding() and CVH.inStation(x, y - 1) and y - CVH.OFFSET.y >= 541 then
+        local obj = IsoObject.new(getCell(), sq, S.canopy[(x % 2) + 1])
+        sq:AddTileObject(obj); sq:RecalcProperties()
+        if isServer() then obj:transmitCompleteItemToClients() end
+    end
+end
+
+-- Windows of the refuge's buildings stay whole (no broken glass inside the safe zone).
+local function repairGlass(sq)
+    local objs = sq:getObjects()
+    for i = 0, objs:size() - 1 do
+        local o = objs:get(i)
+        if instanceof(o, "IsoWindow") and (o:isSmashed() or o:isGlassRemoved()) then
+            pcall(function() o:setSmashed(false); o:setGlassRemoved(false) end)
+        end
+    end
+end
+
+local function placeFigure(sq, script)
+    local md = sq:getModData()
+    if md.cvhFigure == CVH.VERSION then return end
+    md.cvhFigure = CVH.VERSION
+    local female = script == "CVHCoordinator"
+    local ok, err = pcall(function()
+        local obj = IsoMannequin.new(getCell(), sq, getSprite(female and S.mannequin.female or S.mannequin.male))
+        obj:setMannequinScriptName(script)
+        sq:AddSpecialObject(obj)
+        if isServer() then obj:transmitCompleteItemToClients() end
+    end)
+    if not ok then print("CVH figure failed " .. sq:getX() .. "," .. sq:getY() .. ": " .. tostring(err)) end
 end
 
 local function onLoadGridsquare(sq)
@@ -200,9 +253,15 @@ local function onLoadGridsquare(sq)
     end
     if sq:getZ() ~= 0 then return end
     local k = key(sq:getX(), sq:getY())
-    if not isClient() and CVH.inSafezone(sq:getX(), sq:getY()) and not sq:getBuilding() then
-        local md0 = sq:getModData()
-        if md0.cvhFloor ~= CVH.VERSION then md0.cvhFloor = CVH.VERSION; pave(sq) end
+    if not isClient() and CVH.inSafezone(sq:getX(), sq:getY()) then
+        if not sq:getBuilding() then
+            local md0 = sq:getModData()
+            if md0.cvhFloor ~= CVH.VERSION then md0.cvhFloor = CVH.VERSION; pave(sq) end
+        elseif not layout[k] then
+            repairGlass(sq)
+        end
+        stationSquare(sq)
+        if figures[k] then placeFigure(sq, figures[k]) end
     end
     if not isClient() and layout[k] and sq:getBuilding() then
         local md1 = sq:getModData()
@@ -222,7 +281,7 @@ local function onLoadGridsquare(sq)
     local md = sq:getModData()
     if md.cvhPlaced == CVH.VERSION then return end
     md.cvhPlaced = CVH.VERSION
-    if not prepare(sq) then print("CVH skip " .. k) return end
+    if not prepare(sq, inside[k]) then print("CVH skip " .. k) return end
     local obj = IsoObject.new(getCell(), sq, sprite)
     sq:AddTileObject(obj)
     sq:RecalcProperties()

@@ -45,6 +45,9 @@ local function welcome(p)
         640, 500, TALK, false)
     m:initialise(); m:addToUIManager()
     pcall(function() ISMiniMap.InitPlayer(p:getPlayerNum()) end)
+    -- the map starts with the refuge only; the rest appears as the player explores (vanilla)
+    local b = CVH.BOUNDS
+    pcall(function() WorldMapVisited.getInstance():setKnownInSquares(b.x1, b.y1, b.x2, b.y2) end)
 end
 
 local function onFill(playerNum, context, worldobjects, test)
