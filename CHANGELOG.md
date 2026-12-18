@@ -1,3 +1,12 @@
+## Sin publicar (main) · 18/12/2026 · Llegada a la estación
+
+Probado en el juego en un perfil aislado con un mundo nuevo. [Detalles y capturas](docs/STATION_ONBOARDING.md).
+- En modo Historia se saltan las pantallas «Seleccionar mundo» y de región; el personaje aparece en el andén.
+- Recorrido andén → vestíbulo → coordinadora → plaza. Hablar con la coordinadora da un kit básico una sola vez y desbloquea el mapa, que empieza mostrando solo el refugio.
+- Guardias y coordinadora como maniquíes vestidos de militar (marcadores sin IA).
+- Andén y plaza pavimentados, marquesina, valla continua (0 huecos en la auditoría), 0 zombis dentro, luz las 24 horas y sin alarma.
+- Correcciones de la Mini Alpha 1 ya probadas: barrera continua, alarma desactivada y vestíbulo iluminado.
+
 ## 0.4.0-alpha.1 · 18/12/2026 · Mini Alpha 1 — El último tren (experimental)
 
 - Mapa ampliado de 8,7 × 6,6 km (57,4 km², 884 celdas), georreferenciado con OSM. El núcleo de la 0.2.2 conserva sus coordenadas relativas, con un desplazamiento de (+2700, +4200). [Detalles](docs/MINI_ALPHA_1.md).
