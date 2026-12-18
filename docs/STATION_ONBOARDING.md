@@ -55,3 +55,12 @@ No se fusiona hasta que pase la prueba en el juego.
   - **Siguiente paso:** identificar esos sprites y colocar un tren estacionado, antes de crear tiles propios.
 - **Marquesinas:** no hay pieza vanilla adecuada; se harán como tiles propios de Villalba Architecture Tiles, cuando la técnica de profundidad esté validada en el juego.
 - **Reconstrucción de la estación (volumetría, fachada y pasarela):** pendiente. Requiere rehacer el lote del edificio con fotos, Catastro y PNOA, y no se hará hasta validar en el juego la base actual.
+
+## Diagnóstico del 18/12/2026: «no aparece el mapa ampliado» y «sigue el selector de región»
+- **Mapa:** en el perfil del jugador seguía instalada la **0.2**: 9 celdas `.lotheader` y sin `ColladoVillalbaHistoria`. La v0.4.0-alpha.1 no se había instalado. No había copias duplicadas en `mods` ni en Workshop.
+  **Corregido:** se ha instalado el ZIP de la release con su instalador, tras verificar el SHA-256. Ahora hay 884 celdas, los dos mods están verificados y la 0.2 queda en `Zomboid\ColladoVillalba-backups`. No se han tocado las partidas.
+  Hay que activar **Collado Villalba (Historia)** en Mods y crear un mundo nuevo: `default.txt` solo tenía activo el mapa base.
+- **Selector de región:** B42 muestra siempre `MapSpawnSelect` al crear un mundo (`NewGameScreen`: `createWorld or hasChoices()`), porque en esa pantalla también se eligen el nombre del mundo y la semilla. Además, lista las regiones de todos los mapas activos. La Mini Alpha 1 no lo trataba.
+  **Corregido en esta rama** (`CVH_SkipRegion.lua`): con el módulo de historia activo, la pantalla elige la región «Collado Villalba» y avanza sola, una vez por partida nueva. Si se pulsa Atrás en la pantalla siguiente se vuelve a ver la vanilla. Si no encuentra la región o falla, se queda la pantalla vanilla.
+  Sin el módulo de historia (sandbox), todo sigue siendo vanilla. El spawn en el andén lo hace `CVH_Spawn` (`OnNewGame`).
+  Cubierto por `tests/lua_layout.py`, que simula el salto, el Atrás, una nueva partida y la carga de un guardado. **Sin probar en el juego.**

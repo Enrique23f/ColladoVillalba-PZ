@@ -19,6 +19,9 @@ function isServer() return false end
 function getPlayer() return nil end
 function require() end
 ISWorldMap = {IsAllowed = function() return true end, ToggleWorldMap = function() end}
+local function screen() local c = {}; c.__index = c; c.setVisible = function(self, v) self.visible = v end; return c end
+MapSpawnSelect = screen(); NewGameScreen = screen()
+MainScreen = {instance = {createWorld = true}}
 ISMiniMap = {}
 ISModalRichText = {}
 """
@@ -33,7 +36,8 @@ def run():
             raise SystemExit(f"Lua syntax: {err}")
     lua.execute(STUBS)
     for f in ("shared/CVHistoria/CVH_Config.lua", "server/CVHistoria/CVH_Refugio.lua",
-              "client/CVHistoria/CVH_Onboarding.lua", "server/CVHistoria/CVH_Onboarding_Server.lua"):
+              "client/CVHistoria/CVH_Onboarding.lua", "server/CVHistoria/CVH_Onboarding_Server.lua",
+              "client/CVHistoria/CVH_SkipRegion.lua"):
         lua.execute((LUA / f).read_text(encoding="utf8"))
     CVH = lua.globals().CVH
     layout = {tuple(map(int, k.split(","))): v for k, v in CVH.LAYOUT.items()}
@@ -74,6 +78,25 @@ def run():
     dark = [(x, y) for x in range(b.x1, b.x2 + 1, 4) for y in range(b.y1, b.y2 + 1, 4)
             if inside(x, y) and not any(abs(x - lx) <= 7 and abs(y - ly) <= 7 for lx, ly in lights)]
     if dark: errors.append(f"{len(dark)} sampled squares without a light within 7")
+    # region screen: picks Collado Villalba among several regions, once per new game, vanilla otherwise
+    skip = lua.execute("""
+        local s = setmetatable({listbox = {items = {
+            {item = {name = 'Random'}}, {item = {region = {name = 'Muldraugh, KY'}}},
+            {item = {region = {name = 'Collado Villalba'}}}}}}, MapSpawnSelect)
+        local clicks = 0
+        s.clickNext = function(self) clicks = clicks + 1 end
+        s:setVisible(true)                      -- new world: skip
+        local first, sel = clicks, s.listbox.selected
+        s:setVisible(true)                      -- Back from the next screen: vanilla
+        local second = clicks
+        NewGameScreen.setVisible({}, true)      -- another new game: skip again
+        s:setVisible(true)
+        MainScreen.instance.createWorld = false -- loading a save: vanilla
+        s:setVisible(true)
+        MainScreen.instance.createWorld = true
+        return first, sel, second, clicks
+    """)
+    if tuple(skip) != (1, 3, 1, 2): errors.append(f"region skip behaves wrong {tuple(skip)}")
     stats = dict(objects=len(layout), fence=len(fence), gates=len(gates), lights=len(lights),
                  spawn=(sp.x, sp.y), welcome=(w.x, w.y))
     return CVH, layout, lights, stats, errors

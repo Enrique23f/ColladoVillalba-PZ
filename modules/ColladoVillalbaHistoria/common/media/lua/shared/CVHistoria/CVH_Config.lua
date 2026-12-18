@@ -8,6 +8,10 @@ CVH.MISSIONS_ENABLED = false                 -- Mini Alpha 1: no missions (code 
 -- Story-mode onboarding: welcome point, one basic kit, world map locked until the welcome talk.
 -- Sandbox play = enable only the base map mod (ColladoVillalba), or set this to false.
 CVH.ONBOARDING = true
+-- Story mode skips the new-world region screen and picks the Collado Villalba region (name and
+-- seed keep their defaults). Sandbox play: enable only the base map, which keeps the vanilla screen.
+CVH.SKIP_REGION_SELECT = true
+CVH.REGION_NAME = "Collado Villalba"
 
 local O = CVH.OFFSET
 local function P(x, y) return { x = x + O.x, y = y + O.y } end
