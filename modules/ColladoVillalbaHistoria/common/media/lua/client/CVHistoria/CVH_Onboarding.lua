@@ -50,6 +50,8 @@ local function welcome(p)
     pcall(function() WorldMapVisited.getInstance():setKnownInSquares(b.x1, b.y1, b.x2, b.y2) end)
 end
 
+CVH.welcome = welcome          -- public: future NPC dialogue and tests call it
+
 local function onFill(playerNum, context, worldobjects, test)
     if not CVH.ONBOARDING then return end
     local p = getSpecificPlayer(playerNum)

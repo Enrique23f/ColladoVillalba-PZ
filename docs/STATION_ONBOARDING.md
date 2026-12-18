@@ -83,3 +83,24 @@ No se fusiona hasta que pase la prueba en el juego.
 - **Reconstrucción de la volumetría, la fachada, la cubierta y la pasarela:** no se ha hecho. Exige rehacer el lote del edificio y recompilar el mapa, y conviene validar antes en el juego la técnica de profundidad de los tiles propios (issue #2).
 - **Render externo:** `logs/mini01/plano-refugio.png` y `plano-refugio-estacion.png`. Son planos, no capturas del juego.
 - **Instalación de desarrollo:** el módulo de esta rama está instalado en el perfil del jugador sobre la Mini Alpha 1, y los dos mods están activados en `mods/default.txt`. La versión pública del módulo queda en `ColladoVillalba-backups`.
+
+## Prueba en el juego (18/12/2026, perfil aislado PZ022, mundo nuevo)
+
+Build 42.23, `-safemode -debug`, mapa de 884 celdas y módulo Historia 0.4.1-dev. Capturas reales en `docs/img/onboarding/`.
+
+| Comprobación | Resultado |
+|---|---|
+| Pantalla «Seleccionar mundo» | Se saltaba solo la de región; aparecía la de mundo (hay dos grupos de mapas). Corregido: también se salta. Probado. |
+| Pantalla de región | Se salta. Probado. |
+| Spawn | 2924,4747, sobre el andén pavimentado, junto a las vías. Probado. |
+| Mapa antes de la bienvenida | Bloqueado (M no abre nada). Probado. |
+| Puertas andén y plaza | Abiertas, transitables. Probado andando. |
+| Bienvenida | Diálogo correcto; kit una sola vez (8→18→18 objetos); mapa y minimapa desbloqueados con el refugio revelado. Llamada directa desde el script de prueba: el clic derecho simulado no llega al juego, así que el menú contextual no se ha probado con el ratón. |
+| Maniquíes | Salían blancos: el `outfit` del script no viste un maniquí colocado. Corregido con prendas reales (`CVH.WARDROBE`). Probado: guardias con camuflaje y coordinadora de verde. |
+| Perímetro | Auditoría en 9 paradas: 0 huecos. |
+| Zombis dentro | 0 tras cargar y durante el recorrido. |
+| Marquesinas | 36 colocadas en la fachada del andén. Se ven bien orientadas. |
+| Noche | Andén, vestíbulo y plaza iluminados; sin alarma. |
+| Consola | Sin errores del mod; solo avisos del juego base. |
+
+Limitaciones vistas: lo que el personaje aún no ha visto sale negro (niebla de visión del juego base, sin cambios); los maniquíes siguen siendo maniquíes, sin animación.

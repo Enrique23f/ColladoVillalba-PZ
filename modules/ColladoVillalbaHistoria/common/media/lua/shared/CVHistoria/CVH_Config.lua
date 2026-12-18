@@ -109,6 +109,12 @@ CVH.SPRITE = {
     canopy    = { "walls_decoration_01_68", "walls_decoration_01_70" },   -- awning on a north wall, facing south
     mannequin = { male = "location_shop_mall_01_68", female = "location_shop_mall_01_65" },
 }
+-- Mannequins wear real items (the script "outfit" does not dress a placed mannequin in B42.23).
+CVH.WARDROBE = {
+    CVHGuard = { "Base.Hat_Army", "Base.Jacket_ArmyCamoGreen", "Base.Trousers_CamoGreen", "Base.Vest_BulletArmy",
+                 "Base.Shoes_ArmyBoots" },
+    CVHCoordinator = { "Base.Hat_Beret", "Base.Tshirt_ArmyGreen", "Base.Trousers_ArmyService", "Base.Shoes_ArmyBoots" },
+}
 
 local bx1, by1, bx2, by2 = 1e9, 1e9, -1e9, -1e9
 for _, p in ipairs(CVH.PERIMETER) do

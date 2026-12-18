@@ -240,6 +240,10 @@ local function placeFigure(sq, script)
         local obj = IsoMannequin.new(getCell(), sq, getSprite(female and S.mannequin.female or S.mannequin.male))
         obj:setMannequinScriptName(script)
         sq:AddSpecialObject(obj)
+        for _, t in ipairs(CVH.WARDROBE[script] or {}) do
+            local it = obj:getContainer() and obj:getContainer():AddItem(t)
+            if it then pcall(function() obj:wearItem(it, nil) end) end
+        end
         if isServer() then obj:transmitCompleteItemToClients() end
     end)
     if not ok then print("CVH figure failed " .. sq:getX() .. "," .. sq:getY() .. ": " .. tostring(err)) end

@@ -20,7 +20,7 @@ function getPlayer() return nil end
 function require() end
 ISWorldMap = {IsAllowed = function() return true end, ToggleWorldMap = function() end}
 local function screen() local c = {}; c.__index = c; c.setVisible = function(self, v) self.visible = v end; return c end
-MapSpawnSelect = screen(); NewGameScreen = screen()
+MapSpawnSelect = screen(); NewGameScreen = screen(); WorldSelect = screen()
 MainScreen = {instance = {createWorld = true}}
 ISMiniMap = {}
 ISModalRichText = {}
@@ -113,6 +113,16 @@ def run():
         return first, sel, second, clicks
     """)
     if tuple(skip) != (1, 3, 1, 2): errors.append(f"region skip behaves wrong {tuple(skip)}")
+    wskip = lua.execute("""
+        NewGameScreen.setVisible({}, true)
+        local w = setmetatable({listbox = {items = {{text = 'Mundo 2'}, {text = 'Collado Villalba'}}}}, WorldSelect)
+        local n = 0
+        w.onSelectWorld = function() end
+        w.clickNext = function(self) n = n + 1 end
+        w:setVisible(true); w:setVisible(true)
+        return n, w.listbox.selected
+    """)
+    if tuple(wskip) != (1, 2): errors.append(f"world skip behaves wrong {tuple(wskip)}")
     # the station spans must match the compiled building when it is available (local check)
     tbx = ROOT / "compiled/v022/ColladoVillalba/buildings/ColladoVillalba_0183.tbx"
     if tbx.exists():
