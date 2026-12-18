@@ -95,7 +95,7 @@ Build 42.23, `-safemode -debug`, mapa de 884 celdas y módulo Historia 0.4.1-dev
 | Spawn | 2924,4747, sobre el andén pavimentado, junto a las vías. Probado. |
 | Mapa antes de la bienvenida | Bloqueado (M no abre nada). Probado. |
 | Puertas andén y plaza | Abiertas, transitables. Probado andando. |
-| Bienvenida | Diálogo correcto; kit una sola vez (8→18→18 objetos); mapa y minimapa desbloqueados con el refugio revelado. Llamada directa desde el script de prueba: el clic derecho simulado no llega al juego, así que el menú contextual no se ha probado con el ratón. |
+| Bienvenida | Menú contextual real del juego sobre la mesa (abierto por el script de prueba, porque el clic derecho simulado no llega al juego) con la opción «Hablar con la coordinadora del refugio», pulsada con el ratón. Diálogo correcto; kit una sola vez (8→18 objetos); después la opción desaparece. M abre el mapa centrado en la Plaza de la Estación y el minimapa muestra el refugio. Probado. |
 | Maniquíes | Salían blancos: el `outfit` del script no viste un maniquí colocado. Corregido con prendas reales (`CVH.WARDROBE`). Probado: guardias con camuflaje y coordinadora de verde. |
 | Perímetro | Auditoría en 9 paradas: 0 huecos. |
 | Zombis dentro | 0 tras cargar y durante el recorrido. |
